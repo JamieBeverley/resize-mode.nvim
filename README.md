@@ -5,7 +5,7 @@ A Neovim plugin that adds a dedicated resize mode for quickly adjusting window d
 ## Features
 
 - Toggle resize mode with a single keymap (`<leader>r` by default)
-- Resize windows with `>`, `<`, `+`, `-` (fully remappable)
+- Resize windows with `>`, `<`, `+`, `-` (remappable in config)
 - Configurable step size
 - Visual indicator in the statusline while active
 - Any non-resize key exits the mode (and still performs its normal action)
@@ -38,7 +38,7 @@ Call `setup()` with any options you want to override. All fields are optional.
 
 ```lua
 require("resize-mode").setup({
-  toggle_key = "<leader>r",  -- key to enter/exit resize mode
+  toggle_key = "<leader>r",  -- enter/exit resize mode
   keys = {
     widen   = ">",           -- increase window width
     narrow  = "<",           -- decrease window width
