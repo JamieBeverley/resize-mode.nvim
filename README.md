@@ -15,7 +15,7 @@ A Neovim plugin that adds a dedicated resize mode for quickly adjusting window d
 **lazy.nvim**
 ```lua
 {
-  "username/resize-mode.nvim",
+  "jamiebeverley/resize-mode.nvim",
   config = function()
     require("resize-mode").setup()
   end,
@@ -25,7 +25,7 @@ A Neovim plugin that adds a dedicated resize mode for quickly adjusting window d
 **packer.nvim**
 ```lua
 use {
-  "username/resize-mode.nvim",
+  "jamiebeverley/resize-mode.nvim",
   config = function()
     require("resize-mode").setup()
   end,

@@ -16,6 +16,7 @@ function M.apply(cfg, exit_fn)
       buffer  = buf,
       noremap = true,
       silent  = true,
+      nowait  = true,
       desc    = "resize-mode: " .. lhs,
     })
     table.insert(_active_maps, { "n", lhs, buf })
@@ -30,6 +31,7 @@ function M.apply(cfg, exit_fn)
     buffer  = buf,
     noremap = true,
     silent  = true,
+    nowait  = true,
     desc    = "resize-mode: exit",
   })
   table.insert(_active_maps, { "n", "<Esc>", buf })
@@ -45,6 +47,7 @@ end
 function M.start_catch_all(resize_keys_set, exit_fn)
   _on_key_ns = vim.api.nvim_create_namespace("resize_mode_catch_all")
   vim.on_key(function(key)
+    if key == "" then return end  -- end-of-sequence sentinel, not a real keypress
     if not resize_keys_set[key] then
       vim.schedule(exit_fn)
     end

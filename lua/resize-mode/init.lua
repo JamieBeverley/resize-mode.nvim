@@ -52,13 +52,10 @@ function M.enter()
   _active   = true
   _orig_win = vim.api.nvim_get_current_win()
 
-  local resize_keys_set = keymaps.build_resize_keys_set(_cfg)
-
   keymaps.apply(_cfg, M.exit)
-  keymaps.start_catch_all(resize_keys_set, M.exit)
   indicator.show(_cfg)
 
-  vim.api.nvim_create_autocmd({ "WinLeave", "WinClosed", "BufLeave" }, {
+  vim.api.nvim_create_autocmd("WinClosed", {
     group    = vim.api.nvim_create_augroup("ResizeModeExit", { clear = true }),
     once     = true,
     callback = function() vim.schedule(M.exit) end,
@@ -71,7 +68,6 @@ function M.exit()
   _orig_win = nil
 
   keymaps.remove()
-  keymaps.stop_catch_all()
   indicator.hide(_cfg)
 
   pcall(vim.api.nvim_del_augroup_by_name, "ResizeModeExit")
