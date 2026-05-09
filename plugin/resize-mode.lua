@@ -1,0 +1,2 @@
+-- resize-mode.nvim
+-- Call require("resize-mode").setup({}) from your Neovim config to activate.
