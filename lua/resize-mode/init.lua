@@ -4,9 +4,8 @@ local config    = require("resize-mode.config")
 local keymaps   = require("resize-mode.keymaps")
 local indicator = require("resize-mode.indicator")
 
-local _cfg      = nil
-local _active   = false
-local _orig_win = nil
+local _cfg             = nil
+local _active          = false
 local _prev_toggle_key = nil
 
 local function count_normal_wins()
@@ -49,28 +48,16 @@ function M.enter()
     return
   end
 
-  _active   = true
-  _orig_win = vim.api.nvim_get_current_win()
-
+  _active = true
   keymaps.apply(_cfg, M.exit)
   indicator.show(_cfg)
-
-  vim.api.nvim_create_autocmd("WinClosed", {
-    group    = vim.api.nvim_create_augroup("ResizeModeExit", { clear = true }),
-    once     = true,
-    callback = function() vim.schedule(M.exit) end,
-  })
 end
 
 function M.exit()
   if not _active then return end
-  _active   = false
-  _orig_win = nil
-
+  _active = false
   keymaps.remove()
   indicator.hide(_cfg)
-
-  pcall(vim.api.nvim_del_augroup_by_name, "ResizeModeExit")
 end
 
 function M.toggle()

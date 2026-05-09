@@ -4,13 +4,13 @@ M.defaults = {
   toggle_key = "<leader>r",
   keys = {
     widen   = ">",
-    narrow  = "<",
+    narrow  = "<lt>",
     taller  = "+",
     shorter = "-",
   },
   step = 1,
   indicator = {
-    style   = "statusline",
+    style   = "echo",
     message = "-- RESIZE --",
   },
 }
